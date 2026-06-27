@@ -7,16 +7,21 @@ from commands.exit import ExitCommand
 
 class CommandRegistry:
 
-    def __init__(self, memory_service, model_service, tool_service):
+    def __init__(
+        self,
+        memory_service,
+        model_service,
+        tool_service
+    ):
 
         self.commands = {}
 
         help_command = HelpCommand()
 
         self.register(help_command)
+        self.register(ClearCommand(memory_service))
         self.register(ModelCommand(model_service))
         self.register(CalcCommand(tool_service))
-        self.register(ClearCommand(memory_service))
         self.register(ExitCommand())
 
         help_command.set_registry(self)

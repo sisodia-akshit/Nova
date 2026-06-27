@@ -6,24 +6,26 @@ from services.model_service import ModelService
 from services.command_service import CommandService
 from services.tool_service import ToolService
 
-
 class Nova:
 
     def __init__(self):
+        
         self.services = ServiceContainer()
 
-        # Services 
+        # Create services
         memory = MemoryService()
         model = ModelService()
         tool = ToolService()
+        
+        
         # Commands Service
         commands = CommandService(
-            memory_service=memory,
-            model_service=model,
-            tool_service=tool
+            memory,
+            model,
+            tool
         )
-
-        # Register Services 
+     
+        # Register services FIRST 
         self.services.register("memory", memory)
         self.services.register("model", model)
         self.services.register("tool", tool)
