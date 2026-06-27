@@ -1,0 +1,50 @@
+from core.assistant import Assistant
+
+from services.service_container import ServiceContainer
+from services.memory_service import MemoryService
+from services.model_service import ModelService
+from services.command_service import CommandService
+from services.tool_service import ToolService
+
+
+class Nova:
+
+    def __init__(self):
+        self.services = ServiceContainer()
+
+        # Services 
+        memory = MemoryService()
+        model = ModelService()
+        tool = ToolService()
+        # Commands Service
+        commands = CommandService(
+            memory_service=memory,
+            model_service=model,
+            tool_service=tool
+        )
+
+        # Register Services 
+        self.services.register("memory", memory)
+        self.services.register("model", model)
+        self.services.register("tool", tool)
+        self.services.register("commands", commands)
+
+        # Create assistant
+        self.assistant = Assistant(self.services)
+        
+    def process(self, text):
+        return self.assistant.process(text)
+
+    def run(self):
+
+        print("=" * 50)
+        print("Nova AI")
+        print("=" * 50)
+
+        while True:
+
+            user = input("\nYou: ")
+
+            response = self.process(user)
+
+            print(f"\nNova: {response}")
