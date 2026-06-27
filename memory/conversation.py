@@ -1,4 +1,3 @@
-from core.config import SYSTEM_PROMPT
 from memory.storage import load, save
 
 MAX_HISTORY = 20
@@ -13,12 +12,7 @@ class ConversationManager:
         if history:
             self.messages = history
         else:
-            self.messages = [
-                {
-                    "role": "system",
-                    "content": SYSTEM_PROMPT
-                }
-            ]
+            self.messages = []
 
     def add(self, role, content):
 
@@ -34,26 +28,12 @@ class ConversationManager:
         save(self.messages)
 
     def trim(self):
-
-        system = self.messages[0]
-
-        history = self.messages[1:]
-
-        if len(history) > MAX_HISTORY:
-            history = history[-MAX_HISTORY:]
-
-        self.messages = [system] + history
+        if len(self.messages) > MAX_HISTORY:
+            self.messages = self.messages[-MAX_HISTORY:]
 
     def get(self):
         return self.messages
 
     def clear(self):
-
-        self.messages = [
-            {
-                "role": "system",
-                "content": SYSTEM_PROMPT
-            }
-        ]
-
+        self.messages = []
         save(self.messages)

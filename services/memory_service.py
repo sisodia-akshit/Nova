@@ -11,6 +11,9 @@ class MemoryService:
 
     def add_assistant(self, message):
         self.manager.add("assistant", message)
+        
+    def add_tool(self, message):
+        self.manager.add("tool", message)
 
     def get_messages(self):
         return self.manager.get()

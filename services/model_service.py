@@ -3,11 +3,11 @@ from core.brain import Brain
 
 class ModelService:
 
-    def __init__(self):
-        self.brain = Brain()
+    def __init__(self, tool_service):
+        self.brain = Brain(tool_service)
 
-    def chat(self, messages):
-        return self.brain.chat(messages)
+    def think(self, messages):
+        return self.brain.think(messages)
 
     def get_model_name(self):
         return self.brain.model

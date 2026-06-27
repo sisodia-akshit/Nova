@@ -1,4 +1,5 @@
 from tools.calculator import CalculatorTool
+from tools.application import ApplicationTool
 
 class ToolRegistry:
 
@@ -7,6 +8,7 @@ class ToolRegistry:
         self.tools = {}
 
         self.register(CalculatorTool())
+        self.register(ApplicationTool())
 
     def register(self, tool):
 
@@ -22,3 +24,7 @@ class ToolRegistry:
             )
 
         return tool.execute(**kwargs)
+   
+    def get_tools(self):
+        return list(self.tools.values())    
+    

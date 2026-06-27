@@ -13,17 +13,21 @@ class Assistant:
 
         if handled:
             return result
+        
+        agent = self.services.get("agent")
+        
+        return agent.run(text)
 
-        memory = self.services.get("memory")
+        # memory = self.services.get("memory")
 
-        model = self.services.get("model")
+        # model = self.services.get("model")
 
-        memory.add_user(text)
+        # memory.add_user(text)
 
-        answer = model.chat(
-            memory.get_messages()
-        )
+        # answer = model.chat(
+        #     memory.get_messages()
+        # )
 
-        memory.add_assistant(answer)
+        # memory.add_assistant(answer)
 
-        return answer
+        # return answer

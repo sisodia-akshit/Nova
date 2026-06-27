@@ -5,6 +5,7 @@ from services.memory_service import MemoryService
 from services.model_service import ModelService
 from services.command_service import CommandService
 from services.tool_service import ToolService
+from core.agent import Agent
 
 class Nova:
 
@@ -14,8 +15,8 @@ class Nova:
 
         # Create services
         memory = MemoryService()
-        model = ModelService()
         tool = ToolService()
+        model = ModelService(tool)
         
         
         # Commands Service
@@ -24,12 +25,17 @@ class Nova:
             model,
             tool
         )
+        
+        agent = Agent(self.services)
+
      
         # Register services FIRST 
         self.services.register("memory", memory)
         self.services.register("model", model)
         self.services.register("tool", tool)
         self.services.register("commands", commands)
+        
+        self.services.register("agent", agent)
 
         # Create assistant
         self.assistant = Assistant(self.services)
