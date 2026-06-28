@@ -7,6 +7,7 @@ from services.command_service import CommandService
 from services.tool_service import ToolService
 from services.environment_service import EnvironmentService
 from core.agent import Agent
+from core.executor import Executor
 
 class Nova:
 
@@ -15,9 +16,10 @@ class Nova:
         self.services = ServiceContainer()
 
         # Create services
-        memory = MemoryService()
         tool = ToolService()
         environment = EnvironmentService()
+        executor = Executor(tool, environment)
+        memory = MemoryService()
         model = ModelService(tool, environment)
         
         # Commands Service
@@ -34,6 +36,7 @@ class Nova:
         self.services.register("model", model)
         self.services.register("tool", tool)
         self.services.register("environment", environment)
+        self.services.register("executor", executor)
         
         
         self.services.register("commands", commands)

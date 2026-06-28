@@ -9,7 +9,9 @@ class Agent:
 
         memory = self.services.get("memory")
         model = self.services.get("model")
-        tool_service = self.services.get("tool")
+        executor = self.services.get("executor")
+        # tool_service = self.services.get("tool")
+        # environment = self.services.get("environment")
 
         memory.add_user(text)
 
@@ -25,31 +27,17 @@ class Agent:
             print(response)
             
             if not response.startswith("ACTION"):
-
                 memory.add_assistant(response)
-
                 return response
 
             action = ActionParser.parse(response)
             print("=== Parsed Action ===")
             print(action)
-
-            print("=== Executing Tool ===")
-            result = tool_service.execute(**action)
-            print("=== Tool Result ===")
-            print(result)
             
-            if (
-                action["tool"] == "application"
-                and action["action"] == "open"
-                and "opened successfully" in result
-            ):
-                environment = self.services.get("environment")
+            result = executor.execute(action)
+            memory.add_tool(result["message"])
+            
+            if not result["success"]:
+                continue
 
-                environment.app_opened(action["app"])
-
-            memory.add_tool(result)
-        
         return "Task stopped because it exceeded the maximum number of steps."
-        # memory.add_assistant(response)
-        # return response

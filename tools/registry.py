@@ -1,5 +1,6 @@
 from tools.application import ApplicationTool
 from tools.keyboard import KeyboardTool
+from tools.window import WindowTool
 
 class ToolRegistry:
 
@@ -9,6 +10,7 @@ class ToolRegistry:
 
         self.register(ApplicationTool())
         self.register(KeyboardTool())
+        self.register(WindowTool())
 
     def register(self, tool):
 

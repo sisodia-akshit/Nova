@@ -10,22 +10,22 @@ class PromptBuilder:
 
         prompt = BASE_PROMPT
         
-        prompt += "\nCurrent Environment\n"
+        # prompt += "\nCurrent Environment\n"
         
-        environment = self.environment_service.get_context()
+        # environment = self.environment_service.get_context()
         
-        apps = environment["open_apps"]
+        # apps = environment["open_apps"]
         
-        if apps:
+        # if apps:
 
-            prompt += "\nOpen Applications:\n"
+        #     prompt += "\nOpen Applications:\n"
 
-            for app in apps:
+        #     for app in apps:
 
-                prompt += f"- {app}\n"
+        #         prompt += f"- {app}\n"
 
-        else:
-            prompt += "\nOpen Applications:\n- None\n"
+        # else:
+        #     prompt += "\nOpen Applications:\n- None\n"
             
             
 
@@ -87,40 +87,36 @@ Rules
 Examples
 
 User:
-Open calculator
+Open Notepad and type Hello
 
 Assistant:
 
 ACTION
 tool=application
 action=open
-app=calculator
+app=notepad
 END_ACTION
 
------------------------
+Runtime:
+Notepad opened successfully.
 
-User:
-Type Hello World
+Assistant:
+
+ACTION
+tool=window
+action=focus
+window=Notepad
+END_ACTION
+
+Runtime:
+Window focused.
 
 Assistant:
 
 ACTION
 tool=keyboard
 action=type
-text=Hello World
-END_ACTION
-
------------------------
-
-User:
-Press Enter
-
-Assistant:
-
-ACTION
-tool=keyboard
-action=press
-key=enter
+text=Hello
 END_ACTION
 """
 

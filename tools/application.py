@@ -1,5 +1,7 @@
 from tools.base import Tool
 import subprocess
+import pygetwindow as gw
+import time
 
 
 class ApplicationTool(Tool):
@@ -23,18 +25,46 @@ class ApplicationTool(Tool):
     
     def execute(self, action, app=None, **kwargs):
 
-        if action == "open":
+        if action != "open":
+            return {
+                "success": False,
+                "message": "Unknown application action."
+            }
 
-            program = self.APPS.get(app.lower())
+        if app is None:
+            return {
+                "success": False,
+                "message": "Missing application name."
+            }
 
-            if program is None:
-                return f"Unknown application: {app}"
+        program = self.APPS.get(app.lower())
 
-            subprocess.Popen(program)
+        if program is None:
+            return {
+                "success": False,
+                "message": f"Unknown application: {app}"
+            }
 
-            return f"{app} opened successfully."
+        subprocess.Popen(program)
+        time.sleep(1)   # temporary
+        windows = gw.getWindowsWithTitle("Notepad")
+        if windows:
+            windows[0].activate()
 
-        return "Unknown action."
+        return {
+            "success": True,
+            "message": f"""
+    Observation
+
+    Tool: application
+
+    Action: open
+
+    Application: {app}
+
+    Result: success
+    """
+        }
     
     def get_capabilities(self):
 
@@ -52,3 +82,15 @@ class ApplicationTool(Tool):
         #         "targets": list(self.APPS.keys())
         #     }
         # ]
+        
+    def validate(self, action):
+
+        app = action.get("app")
+
+        if not app:
+            return False, "Missing app."
+
+        if app not in self.APPS:
+            return False, f"Unknown app: {app}"
+
+        return True, None

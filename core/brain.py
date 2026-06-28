@@ -22,3 +22,18 @@ class Brain:
         )
 
         return response["message"]["content"]
+
+# class Brain:
+
+#     def __init__(self, context_builder):
+
+#         self.context_builder = context_builder
+
+#     def think(self):
+
+#         response = ollama.chat(
+#             model=self.model,
+#             messages=self.context_builder.build()
+#         )
+
+#         return response["message"]["content"]

@@ -1,82 +1,22 @@
 [
     {
-        "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+2\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
-    },
-    {
         "role": "user",
-        "content": "open calculator and perform 2 +2 in calculator"
+        "content": "hii"
     },
     {
         "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+2\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
+        "content": "It seems we've started a conversation! How can I assist you today? Would you like to simulate a task or just chat?"
     },
     {
         "role": "user",
-        "content": "open calculator then perform 2 + 2 in calculator"
+        "content": "open notepad and say hello "
+    },
+    {
+        "role": "tool",
+        "content": "\n    Observation\n\n    Tool: application\n\n    Action: open\n\n    Application: notepad\n\n    Result: success\n    "
     },
     {
         "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+2\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
-    },
-    {
-        "role": "user",
-        "content": "open calculator and perform 2 +2 in calculator"
-    },
-    {
-        "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=4\nEND_ACTION\n\n ACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
-    },
-    {
-        "role": "user",
-        "content": "open calculator then perform 2 + 2 in calculator"
-    },
-    {
-        "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=4\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
-    },
-    {
-        "role": "user",
-        "content": "open calculator and perform 2 +2 in calculator"
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "Typed \"4\"."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
-    },
-    {
-        "role": "tool",
-        "content": "calculator opened successfully."
+        "content": "Tool: window\n\nAction: focus\n\nWindow: Notepad"
     }
 ]
