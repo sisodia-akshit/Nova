@@ -3,23 +3,27 @@ class ActionParser:
     @staticmethod
     def parse(text):
 
-        lines = text.splitlines()
+        actions = []
 
-        action = {}
-        collecting = False
+        current = None
 
-        for line in lines:
+        for line in text.splitlines():
 
             line = line.strip()
 
             if line == "ACTION":
-                collecting = True
+                current = {}
                 continue
 
             if line == "END_ACTION":
-                break
 
-            if not collecting:
+                if current:
+                    actions.append(current)
+
+                current = None
+                continue
+
+            if current is None:
                 continue
 
             if "=" not in line:
@@ -27,6 +31,6 @@ class ActionParser:
 
             key, value = line.split("=", 1)
 
-            action[key.strip()] = value.strip().strip('"')
+            current[key.strip()] = value.strip().strip('"')
 
-        return action
+        return actions

@@ -3,6 +3,14 @@ import subprocess
 import pygetwindow as gw
 import time
 
+def find_window(app):
+
+    for window in gw.getAllWindows():
+
+        if app.lower() in window.title.lower():
+            return window
+
+    return None
 
 class ApplicationTool(Tool):
 
@@ -15,13 +23,6 @@ class ApplicationTool(Tool):
         "paint": "mspaint.exe",
     }
     
-    # def get_actions(self):
-    #     return [
-    #         "open"
-    #     ]
-
-    # def get_targets(self):
-    #     return list(self.APPS.keys())
     
     def execute(self, action, app=None, **kwargs):
 
@@ -45,26 +46,63 @@ class ApplicationTool(Tool):
                 "message": f"Unknown application: {app}"
             }
 
-        subprocess.Popen(program)
-        time.sleep(1)   # temporary
-        windows = gw.getWindowsWithTitle("Notepad")
+        # FIRST: Check if already running
+        windows = find_window(app)
         if windows:
-            windows[0].activate()
+            try:
+                windows.activate()
+            except Exception:
+                return {
+            "success": False,
+            "message": f"""
+Observation
+
+Tool: application
+Action: focus
+Application: {app}
+Result: failed
+
+Reason:
+{e}
+"""
+                }
+
+            return {
+            "success": True,
+            "message": f"""
+Observation
+
+Tool: application
+Action: focus
+Application: {app}
+Result: success
+"""
+            }
+            
+         # SECOND: Launch it    
+        subprocess.Popen(program) 
+        time.sleep(1)
+        
+        windows = find_window(app)
+        
+        if windows:
+            try:
+                windows.activate()
+            except Exception:
+                pass
 
         return {
             "success": True,
             "message": f"""
-    Observation
+Observation
 
-    Tool: application
-
-    Action: open
-
-    Application: {app}
-
-    Result: success
-    """
+Tool: application
+Action: open
+Application: {app}
+Result: success
+"""
         }
+           
     
     def get_capabilities(self):
 
@@ -76,12 +114,6 @@ class ApplicationTool(Tool):
                 }   
             }
         ]
-        # return [
-        #     {
-        #         "action": "open",
-        #         "targets": list(self.APPS.keys())
-        #     }
-        # ]
         
     def validate(self, action):
 

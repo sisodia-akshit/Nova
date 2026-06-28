@@ -16,29 +16,91 @@ class WindowTool(Tool):
                 }
             }
         ]
-        
+
+    def _find_window(self, title):
+
+        title = title.lower()
+
+        for window in gw.getAllWindows():
+
+            if title in window.title.lower():
+                return window
+
+        return None
+
     def execute(self, action, window=None, **kwargs):
+
         if action != "focus":
             return {
                 "success": False,
-                "message": "Unknown window action."
+                "message": """
+Observation
+
+Tool: window
+Action: focus
+Result: failed
+Reason: Unknown window action.
+"""
             }
 
-        windows = gw.getWindowsWithTitle(window)
-
-        if not windows:
+        if not window:
             return {
                 "success": False,
-                "message": f'Window "{window}" not found.'
+                "message": """
+Observation
+
+Tool: window
+Action: focus
+Result: failed
+Reason: Missing window title.
+"""
             }
 
-        windows[0].activate()
+        target = self._find_window(window)
+
+        if target is None:
+            return {
+                "success": False,
+                "message": f"""
+Observation
+
+Tool: window
+Action: focus
+Window: {window}
+Result: failed
+Reason: Window not found.
+"""
+            }
+
+        try:
+            target.activate()
+
+        except Exception as e:
+            return {
+                "success": False,
+                "message": f"""
+Observation
+
+Tool: window
+Action: focus
+Window: {window}
+Result: failed
+Reason: {e}
+"""
+            }
 
         return {
             "success": True,
-            "message": f'Focused "{window}".'
-        }    
-    
+            "message": f"""
+Observation
+
+Tool: window
+Action: focus
+Window: {target.title}
+Result: success
+"""
+        }
+
     def validate(self, action):
 
         if action["action"] != "focus":
@@ -47,4 +109,4 @@ class WindowTool(Tool):
         if not action.get("window"):
             return False, "Missing window."
 
-        return True, None    
+        return True, None

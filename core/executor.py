@@ -1,10 +1,12 @@
 class Executor:
 
-    def __init__(self, tool_service, environment):
+    def __init__(self, tool_service, runtime_state, execution_memory):
         self.tool_service = tool_service
-        self.environment = environment
+        self.runtime_state = runtime_state
+        self.execution_memory = execution_memory
 
     def execute(self, action):
+        print("Executor received:", action)
 
         valid, reason = self.tool_service.validate(action)
 
@@ -22,8 +24,8 @@ Reason:
             }
 
         result = self.tool_service.execute(**action)
-
-        if result["success"]:
-            self.environment.update(action)
+        self.execution_memory.set(
+            result["message"]
+        )
 
         return result

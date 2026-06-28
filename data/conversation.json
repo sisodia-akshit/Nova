@@ -1,22 +1,6 @@
 [
     {
         "role": "user",
-        "content": "hii"
-    },
-    {
-        "role": "assistant",
-        "content": "It seems we've started a conversation! How can I assist you today? Would you like to simulate a task or just chat?"
-    },
-    {
-        "role": "user",
-        "content": "open notepad and say hello "
-    },
-    {
-        "role": "tool",
-        "content": "\n    Observation\n\n    Tool: application\n\n    Action: open\n\n    Application: notepad\n\n    Result: success\n    "
-    },
-    {
-        "role": "assistant",
-        "content": "Tool: window\n\nAction: focus\n\nWindow: Notepad"
+        "content": "open notepad and type Hello Workd"
     }
 ]

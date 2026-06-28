@@ -2,9 +2,9 @@ from core.config import BASE_PROMPT
 
 class PromptBuilder:
 
-    def __init__(self, tool_service, environment_service):
+    def __init__(self, tool_service, runtime_state):
         self.tool_service = tool_service
-        self.environment_service = environment_service
+        self.runtime_state = runtime_state
 
     def build(self):
 
@@ -12,7 +12,7 @@ class PromptBuilder:
         
         # prompt += "\nCurrent Environment\n"
         
-        # environment = self.environment_service.get_context()
+        # environment = self.runtime_state.get_context()
         
         # apps = environment["open_apps"]
         
