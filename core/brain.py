@@ -5,18 +5,9 @@ from core.prompt_builder import PromptBuilder
 
 
 class Brain:
-    def __init__(self, tool_service):
+    def __init__(self, tool_service, environment_service):
         self.model = MODEL
-        self.prompt_builder = PromptBuilder(tool_service)
-
-    # def chat(self, messages):
-
-    #     response = ollama.chat(
-    #         model=self.model,
-    #         messages=messages
-    #     )
-
-    #     return response["message"]["content"]
+        self.prompt_builder = PromptBuilder(tool_service, environment_service)
     
     def think(self, messages):
 

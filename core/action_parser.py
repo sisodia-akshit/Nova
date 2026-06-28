@@ -3,16 +3,23 @@ class ActionParser:
     @staticmethod
     def parse(text):
 
-        action = {}
+        lines = text.splitlines()
 
-        for line in text.splitlines():
+        action = {}
+        collecting = False
+
+        for line in lines:
 
             line = line.strip()
 
-            if not line:
+            if line == "ACTION":
+                collecting = True
                 continue
 
-            if line in ("ACTION", "END_ACTION"):
+            if line == "END_ACTION":
+                break
+
+            if not collecting:
                 continue
 
             if "=" not in line:

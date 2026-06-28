@@ -2,13 +2,32 @@ from core.config import BASE_PROMPT
 
 class PromptBuilder:
 
-    def __init__(self, tool_service):
-
+    def __init__(self, tool_service, environment_service):
         self.tool_service = tool_service
+        self.environment_service = environment_service
 
     def build(self):
 
         prompt = BASE_PROMPT
+        
+        prompt += "\nCurrent Environment\n"
+        
+        environment = self.environment_service.get_context()
+        
+        apps = environment["open_apps"]
+        
+        if apps:
+
+            prompt += "\nOpen Applications:\n"
+
+            for app in apps:
+
+                prompt += f"- {app}\n"
+
+        else:
+            prompt += "\nOpen Applications:\n- None\n"
+            
+            
 
         prompt += "\n\nAvailable capabilities:\n\n"
 

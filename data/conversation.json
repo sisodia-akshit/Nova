@@ -1,82 +1,82 @@
 [
     {
-        "role": "tool",
-        "content": "Pressed \"enter\"."
-    },
-    {
-        "role": "tool",
-        "content": "Pressed \"esc\"."
-    },
-    {
-        "role": "tool",
-        "content": "Pressed \"esc\"."
-    },
-    {
-        "role": "tool",
-        "content": "Pressed \"esc\"."
+        "role": "assistant",
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+2\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
     },
     {
         "role": "user",
-        "content": "hii"
-    },
-    {
-        "role": "user",
-        "content": "hii"
-    },
-    {
-        "role": "user",
-        "content": "hh"
-    },
-    {
-        "role": "user",
-        "content": "hii"
-    },
-    {
-        "role": "tool",
-        "content": "Typed \"hii\"."
+        "content": "open calculator and perform 2 +2 in calculator"
     },
     {
         "role": "assistant",
-        "content": "Pressed \"enter\"."
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+2\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
     },
     {
         "role": "user",
-        "content": "open calculator and perform addition of 2 and 3"
-    },
-    {
-        "role": "tool",
-        "content": "Pressed \"enter\"."
-    },
-    {
-        "role": "tool",
-        "content": "Pressed \"enter\"."
-    },
-    {
-        "role": "tool",
-        "content": "Unknown application: addition"
+        "content": "open calculator then perform 2 + 2 in calculator"
     },
     {
         "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+3\nEND_ACTION"
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+2\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
     },
     {
         "role": "user",
-        "content": ""
+        "content": "open calculator and perform 2 +2 in calculator"
     },
     {
         "role": "assistant",
-        "content": "Pressed \"enter\"."
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=4\nEND_ACTION\n\n ACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
     },
     {
         "role": "user",
-        "content": ""
+        "content": "open calculator then perform 2 + 2 in calculator"
+    },
+    {
+        "role": "assistant",
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=4\nEND_ACTION\n\nACTION\ntool=keyboard\naction=press\nkey=enter\nEND_ACTION"
+    },
+    {
+        "role": "user",
+        "content": "open calculator and perform 2 +2 in calculator"
     },
     {
         "role": "tool",
         "content": "calculator opened successfully."
     },
     {
-        "role": "assistant",
-        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=5\nEND_ACTION"
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "Typed \"4\"."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
+    },
+    {
+        "role": "tool",
+        "content": "calculator opened successfully."
     }
 ]
