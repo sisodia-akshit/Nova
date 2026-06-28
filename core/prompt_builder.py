@@ -22,24 +22,32 @@ Description: {tool.description}
 
             for capability in tool.get_capabilities():
 
-                prompt += f"""
-Action: {capability['action']}
+                prompt += f"\nAction: {capability['action']}\n"
 
-Targets:
-"""
+                prompt += "\nArguments:\n"
 
-                for target in capability["targets"]:
+                for arg, values in capability["arguments"].items():
 
-                    prompt += f"- {target}\n"
+                    prompt += f"\n{arg}:\n"
 
+                    if isinstance(values, list):
+
+                        for value in values:
+                            prompt += f"- {value}\n"
+
+                    else:
+
+                        prompt += f"- {values}\n"
         prompt += """
 
 Action format:
 
 ACTION
-tool=application
-action=open
-target=calculator
+tool=<tool_name>
+action=<action_name>
+
+# Additional arguments depend on the tool.
+
 END_ACTION
 """
 
@@ -47,41 +55,54 @@ END_ACTION
 
 Rules
 
-1. If the user requests an action, respond ONLY with an ACTION block.
-2. Do not explain the action.
-3. Do not answer before the action is executed.
-4. Only use tools and targets listed above.
-5. Never invent new tools or targets.
+1. Think step by step.
+2. Output ONLY ONE action per response.
+3. Wait for the runtime to execute that action.
+4. After receiving the tool result, decide the next action.
+5. Never output multiple ACTION blocks.
+6. When the task is complete, answer normally.
+7. Never invent tools or applications.
 """
         prompt += """
-
+        
 Examples
 
 User:
 Open calculator
 
 Assistant:
+
 ACTION
 tool=application
 action=open
-target=calculator
+app=calculator
 END_ACTION
 
+-----------------------
+
 User:
-Launch notepad
+Type Hello World
 
 Assistant:
+
 ACTION
-tool=application
-action=open
-target=notepad
+tool=keyboard
+action=type
+text=Hello World
 END_ACTION
 
+-----------------------
+
 User:
-What is Python?
+Press Enter
 
 Assistant:
-Python is a programming language.
+
+ACTION
+tool=keyboard
+action=press
+key=enter
+END_ACTION
 """
 
         return {

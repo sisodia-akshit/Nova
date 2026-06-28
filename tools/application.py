@@ -13,15 +13,15 @@ class ApplicationTool(Tool):
         "paint": "mspaint.exe",
     }
     
-    def get_actions(self):
-        return [
-            "open"
-        ]
+    # def get_actions(self):
+    #     return [
+    #         "open"
+    #     ]
 
-    def get_targets(self):
-        return list(self.APPS.keys())
+    # def get_targets(self):
+    #     return list(self.APPS.keys())
     
-    def execute(self, action, app):
+    def execute(self, action, app=None, **kwargs):
 
         if action == "open":
 
@@ -41,6 +41,14 @@ class ApplicationTool(Tool):
         return [
             {
                 "action": "open",
-                "targets": list(self.APPS.keys())
+                "arguments": {
+                    "app": list(self.APPS.keys())
+                }   
             }
         ]
+        # return [
+        #     {
+        #         "action": "open",
+        #         "targets": list(self.APPS.keys())
+        #     }
+        # ]

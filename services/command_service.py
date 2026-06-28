@@ -6,14 +6,12 @@ class CommandService:
     def __init__(
         self,
         memory_service,
-        model_service,
-        tool_service
-    ):
+        model_service  
+        ):
 
         self.registry = CommandRegistry(
             memory_service,
-            model_service,
-            tool_service
+            model_service     
         )
 
     def process(self, text):

@@ -22,9 +22,8 @@ class Nova:
         # Commands Service
         commands = CommandService(
             memory,
-            model,
-            tool
-        )
+            model
+            )
         
         agent = Agent(self.services)
 

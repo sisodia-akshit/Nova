@@ -1,78 +1,82 @@
 [
     {
+        "role": "tool",
+        "content": "Pressed \"enter\"."
+    },
+    {
+        "role": "tool",
+        "content": "Pressed \"esc\"."
+    },
+    {
+        "role": "tool",
+        "content": "Pressed \"esc\"."
+    },
+    {
+        "role": "tool",
+        "content": "Pressed \"esc\"."
+    },
+    {
         "role": "user",
         "content": "hii"
     },
     {
-        "role": "assistant",
-        "content": "There is no action to perform. I'm available to respond to your request. What would you like to do?"
+        "role": "user",
+        "content": "hii"
     },
     {
         "role": "user",
-        "content": "open notepad"
+        "content": "hh"
+    },
+    {
+        "role": "user",
+        "content": "hii"
     },
     {
         "role": "tool",
-        "content": "notepad opened successfully."
+        "content": "Typed \"hii\"."
     },
     {
         "role": "assistant",
-        "content": "ACTION\ntool=application\naction=open\ntarget=notepad\nEND_ACTION"
+        "content": "Pressed \"enter\"."
     },
     {
         "role": "user",
-        "content": "hello"
-    },
-    {
-        "role": "assistant",
-        "content": "There is no action to perform. How can I assist you further?"
-    },
-    {
-        "role": "user",
-        "content": "what is your name"
-    },
-    {
-        "role": "assistant",
-        "content": "I don't have a personal name, but my purpose is to assist and provide information as Nova's reasoning engine."
-    },
-    {
-        "role": "user",
-        "content": "you name is nova"
-    },
-    {
-        "role": "assistant",
-        "content": "That's not accurate. I am the reasoning engine that assists Nova, but I don't have a personal name. The user Nova appears to be interacting with me, but I don't have a direct connection or identity."
-    },
-    {
-        "role": "user",
-        "content": "then open notepad"
+        "content": "open calculator and perform addition of 2 and 3"
     },
     {
         "role": "tool",
-        "content": "notepad opened successfully."
-    },
-    {
-        "role": "user",
-        "content": "close notepad"
+        "content": "Pressed \"enter\"."
     },
     {
         "role": "tool",
-        "content": "notepad opened successfully."
-    },
-    {
-        "role": "user",
-        "content": "do not open notepad"
+        "content": "Pressed \"enter\"."
     },
     {
         "role": "tool",
-        "content": "notepad opened successfully."
+        "content": "Unknown application: addition"
+    },
+    {
+        "role": "assistant",
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=2+3\nEND_ACTION"
     },
     {
         "role": "user",
-        "content": "open calculator and perform 2+2"
+        "content": ""
+    },
+    {
+        "role": "assistant",
+        "content": "Pressed \"enter\"."
+    },
+    {
+        "role": "user",
+        "content": ""
     },
     {
         "role": "tool",
         "content": "calculator opened successfully."
+    },
+    {
+        "role": "assistant",
+        "content": " ACTION\ntool=application\naction=open\napp=calculator\nEND_ACTION\n\nACTION\ntool=keyboard\naction=type\ntext=5\nEND_ACTION"
     }
 ]

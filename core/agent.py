@@ -13,30 +13,24 @@ class Agent:
 
         memory.add_user(text)
 
-        response = model.think(
-            memory.get_messages()
-        )
+        while True:
 
-        if response.startswith("ACTION"):
+            response = model.think(
+                memory.get_messages()
+            )
+
+            if not response.startswith("ACTION"):
+
+                memory.add_assistant(response)
+
+                return response
 
             action = ActionParser.parse(response)
             print(action)
-            
-            result = tool_service.execute(
-                "application",
-                action="open",
-                app=action["target"]
-            )
+
+            result = tool_service.execute(**action)
+
             memory.add_tool(result)
-            
-            final_response = model.think(
-                memory.get_messages()
-            )
-            # print(final_response)
-            
-            # memory.add_assistant(final_response)
-            
-            return final_response
         
-        memory.add_assistant(response)
-        return response
+        # memory.add_assistant(response)
+        # return response
